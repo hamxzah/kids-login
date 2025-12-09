@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Kids Login</title>
+  <style>
+      body { 
+          font-family: Arial, sans-serif; 
+          max-width: 400px; 
+          margin: 50px auto; 
+          padding: 20px; 
+          border: 2px solid #ccc; 
+          border-radius: 10px;
+          background-color: #f9f9f9;
+      }
+
+      h2 {
+          text-align: center;
+      }
+
+      input, select, button {
+          box-sizing: border-box;
+          width: 100%;
+          padding: 12px;
+          margin: 10px 0;
+          font-size: 16px;
+          border-radius: 6px;
+          border: 1px solid #aaa;
+      }
+
+      select {
+          background-color: #fff;
+      }
+
+      button {
+          background-color: #4CAF50;
+          color: white;
+          border: none;
+          font-weight: bold;
+          transition: 0.3s;
+      }
+
+      button:hover {
+          background-color: #45a049;
+      }
+
+      .error { 
+          color: red; 
+          text-align: center;
+          margin-top: 5px;
+      }
+  </style>
+</head>
+<body>
+
+<h2>Kids Login</h2>
+
+<select id="username">
+  <option value="">-- Select your name --</option>
+</select>
+
+<input id="password" type="password" placeholder="Password">
+<button id="loginBtn" onclick="login()">Login</button>
+<p id="message" class="error"></p>
+
+<script>
+  // --- Hardcoded USERS ---
+  const kids = {
+      "Ayesha": { 
+          password: "ipadwinner", 
+          link: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRMafLlsnOFohFUT0PwiavHAIY35B3SCnKjwgsY3rP5LvXJiMn-djDGGUBwjkQ5u1OhPc6hSQBqi_9S/pubhtml?gid=20556746&single=true" 
+      },
+      "Fatima": { 
+          password: "unicorn123", 
+          link: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRMafLlsnOFohFUT0PwiavHAIY35B3SCnKjwgsY3rP5LvXJiMn-djDGGUBwjkQ5u1OhPc6hSQBqi_9S/pubhtml?gid=1817683266&single=true&widget=true&headers=false" 
+      }
+  };
+
+  // Populate dropdown
+  const dropdown = document.getElementById("username");
+  for (let kid in kids) {
+      let option = document.createElement("option");
+      option.value = kid;
+      option.textContent = kid;
+      dropdown.appendChild(option);
+  }
+
+  // Trigger login on Enter key in password box
+  const passwordInput = document.getElementById("password");
+  passwordInput.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+          login();
+      }
+  });
+
+  function login() {
+      const user = dropdown.value;
+      const pass = passwordInput.value;
+
+      if (kids[user] && kids[user].password === pass) {
+          window.location.href = kids[user].link;
+      } else {
+          document.getElementById("message").textContent = "Wrong password!";
+          passwordInput.value = "";
+          passwordInput.focus();
+      }
+  }
+</script>
+
+</body>
+</html>
